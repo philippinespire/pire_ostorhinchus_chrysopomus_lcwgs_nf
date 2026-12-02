@@ -1,14 +1,14 @@
 # Analysis pipeline
 
-This document describes the intended pipeline. Stage 1 has been configured and submitted, with run attempts and task-level evidence recorded in `decisions.md`. A successful completion of the full Stage 1 workflow is not established by the tracked files. Later stages remain planned; verify current logs and outputs before updating their status.
+This document describes the analysis pipeline and verified processing status as of 2026-12-02. Stage 1 (`nf-trim-generode`) completed successfully under SLURM job `8182442`, using Nextflow 23.10.1 and the pinned upstream workflow commit `7875891fc158ef55b35007fb298c2f2cd6ee600e`. The successful recovery used a separate launcher; the tracked launcher must be reconciled before reuse. Processing outputs and principal computational QC checks have been validated. Final sample inclusion decisions, comprehensive biological QC, and later analysis stages remain pending. See `../results/mapping_qc/nf_trim_generode/README.md` for verified outputs, QC methods, findings, and limitations.
 
 ## 1. Read processing and mapping
 
-Raw paired-end reads will be described in the metadata and sample-sheet files. The `nf-trim-generode` workflow is intended to trim reads, map them to the selected *O. chrysopomus* reference assembly, process duplicates and indels, and produce analysis-ready BAM files. Historical and contemporary libraries may require different damage-aware processing while retaining comparable mapping and filtering criteria.
+Stage 1 processed the retained sequencing inputs representing 278 biological fish (101 historical and 177 contemporary), using the *O. chrysopomus* reference assembly `GCA_049176735.1`. Its outputs include 278 realigned BAM/index pairs and 101 historical damage-rescaled BAM/index pairs. All 379 BAMs passed Samtools quickcheck and index-accessibility validation. These checks establish file integrity, not final biological suitability for downstream analyses.
 
 ## 2. BAM quality control
 
-Sample-level mapping rate, mapped read count, depth, breadth of coverage, duplication, insert size, damage patterns, and contamination indicators will be summarized before downstream analysis. Exclusion thresholds must be recorded before reviewing selection results. The outcome of this stage will determine the final BAM manifests.
+Corrected inclusion-region sequencing depth and coverage breadth have been calculated and validated for all 278 fish. The correction was necessary because the original pipeline BAM_QC depth calculation used the combined masked-region BED rather than the retained inclusion-region BED. AMBER reports were validated for all 278 fish, and mapDamage report sets were verified for all 101 historical fish. Exploratory depth flags identify 47 fish below 0.1x and 134 fish below 0.5x. These are not exclusion decisions. Mapping quality, contamination, damage-related effects, and suitability for particular ANGSD analyses require additional evaluation before finalizing sample inclusion criteria and BAM manifests. Detailed results are documented in `../results/mapping_qc/nf_trim_generode/README.md`.
 
 ## 3. ANGSD
 

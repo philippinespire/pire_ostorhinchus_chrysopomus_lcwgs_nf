@@ -164,3 +164,21 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Validation:** Nextflow 26.10.0 successfully initialized the pinned workflow in an isolated preview. Production execution and cache reuse remain unverified.
 - **Preservation:** Retain the original session UUID, work directory, reference, parameters, samplesheet, and pinned pipeline code.
 - **Affected file:** `workflows/01_nf_trim_generode/run_nf_trim_generode.sbatch`
+
+### 2026-12-02 — Final NF-trim-generode recovery and corrected depth QC
+
+- **Decision:** Record the successful completion of the pinned NF-trim-generode production workflow using Nextflow 23.10.1, followed by independent corrected inclusion-region depth QC for all 278 biological fish.
+- **Rationale:** The November 28 recovery entry documented an attempted Nextflow 26.10.0 upgrade, not the final successful execution. The final production recovery used a separate Nextflow 23.10.1 launcher. In addition, the original pipeline BAM_QC depth calculation used the combined masked-region BED rather than the unmasked inclusion-region BED intended for downstream genomic analysis.
+- **Production evidence:** SLURM driver `8182442` completed with exit code `0:0`. The workflow used upstream commit `7875891fc158ef55b35007fb298c2f2cd6ee600e`, reference `GCA_049176735.1`, and the established production Nextflow session.
+- **BAM validation:** All 278 realigned BAM/index pairs and 101 historical rescaled BAM/index pairs were present. All 379 BAMs passed Samtools quickcheck and index-accessibility validation.
+- **Reference accounting:** The reference contains 1,040,770,694 bases, comprising 381,890,217 masked bases and 658,880,477 retained inclusion bases. BED partition and sorting validations passed.
+- **Corrected depth method:** Use `samtools depth -Q 30 -q 25 -b inclusion_sites.bed` on each realigned BAM. Divide the total qualifying depth by all 658,880,477 included bases, including positions with zero qualifying coverage. Coverage breadth is the proportion of included bases with at least one qualifying read.
+- **Corrected depth evidence:** Benchmark job `8250230` passed. Array job `8250338` completed all 278 tasks with exit code `0:0`. All 278 corrected depth reports passed inventory and numeric validation.
+- **Coverage findings:** Forty-seven fish have corrected mean depth below 0.1x, and 134 have depth below 0.5x. Both historical and contemporary Tumindao populations show particularly low depth and breadth.
+- **Additional QC:** All 278 AMBER text reports and PDFs were present; text reports passed validation. All 101 historical fish had complete sets of 11 mapDamage outputs. Exploratory terminal substitution profiles showed position-2 enrichment of 5-prime C-to-T and positions 1–2 enrichment of 3-prime G-to-A across historical samples.
+- **Sample retention:** Retain all 278 fish in the documented dataset pending final sample-level QC and ANGSD inclusion decisions. Low-depth flags are descriptive and are not exclusions.
+- **Preservation:** Retain original BAMs, reference files, pipeline outputs, masked-region depth statistics, and Nextflow cache. Do not modify or remove these during documentation or repository restructuring.
+- **Reproducibility:** Preserve the successful recovery launcher, depth-calculation scripts, sample manifest, corrected depth reports, and master QC table. The tracked launcher requires reconciliation before another production run.
+- **Evidence location:** `results/mapping_qc/nf_trim_generode/README.md`, `results/mapping_qc/nf_trim_generode/nf_trim_generode_qc_master_278.tsv`, and `scripts/qc/nf_trim_generode/`.
+- **Affected files:** `docs/pipeline.md`, `docs/decisions.md`, `results/mapping_qc/nf_trim_generode/`, and `scripts/qc/nf_trim_generode/`.
+- **Analyst:** `tburris`

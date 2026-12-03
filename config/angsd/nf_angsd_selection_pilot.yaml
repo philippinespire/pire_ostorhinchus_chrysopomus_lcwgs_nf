@@ -14,7 +14,7 @@ outdir: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/resul
 species: "OchPilot"
 
 min_ind_frac: 0.70
-max_depth_mult: 10
+max_depth_mult: 0.001006966
 
 ld_prune: false
 run_selection: false

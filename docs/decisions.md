@@ -289,3 +289,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Remaining validation:** Confirm the correction executes successfully within actual Nextflow tasks. The pilot has not yet been submitted.
 - **Scientific limitation:** The restricted pilot's maximum-depth calculation remains unsuitable for biological inference.
 - **Affected files:** `config/angsd/nf_angsd_selection_pilot.config` and `docs/decisions.md`.
+
+
+### 2026-12-03 — ANGSD pilot depth-threshold scaling
+
+- **Issue:** The restricted pilot includes 66,347 permitted bases, whereas the validated full inclusion mask includes 658,880,477 bases.
+- **Decision:** Temporarily scale `max_depth_mult` from 10 to 0.001006966 for this technical pilot.
+- **Rationale:** The pinned upstream workflow estimates genome-wide mapped bases but divides by the BED target length. Scaling by the target-length ratio approximately preserves the full-mask threshold calculation.
+- **Scope:** Technical pilot only. This adjustment must not be carried into full-genome analysis without review.
+- **Limitations:** The approximation does not establish biologically valid depth filtering. No scientific inference is approved from pilot results.
+- **Upstream preservation:** Official PIRE commit `7875891fc158ef55b35007fb298c2f2cd6ee600e` remains unchanged.
+- **Status:** Pilot parameter adjusted; not yet submitted.
+- **Affected files:** `config/angsd/nf_angsd_selection_pilot.yaml` and `docs/decisions.md`.

@@ -312,3 +312,17 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Upstream preservation:** Official PIRE pipeline commit `7875891fc158ef55b35007fb298c2f2cd6ee600e` remains unchanged.
 - **Status:** BAM-list correction validated during actual execution. Original pilot canceled; restart not yet submitted.
 - **Affected files:** `config/angsd/nf_angsd_selection_pilot.config` and `docs/decisions.md`.
+
+
+### 2026-12-03 — Isolated ANGSD technical pilot Retry 2
+
+- **Decision:** Prepare a second eight-sample Catbalogan technical pilot using the official PIRE `nf-angsd-selection` workflow, pinned to `7875891fc158ef55b35007fb298c2f2cd6ee600e`.
+- **Reason:** The first pilot, driver job `8265751`, was canceled after the original BAM-list `afterScript` introduced whitespace-only final lines.
+- **Correction:** The species-specific configuration now uses `echo >> "$bamlist"`. Actual Nextflow smoke-test outputs contained 8, 4, and 4 valid BAM records with correct final newlines.
+- **Smoke-test qualification:** Job `8266070` failed because of an incorrect Python assertion in the test harness; independent checks of all three generated BAM lists passed.
+- **Isolation:** Retry 2 uses `work/angsd/nf_angsd_selection_pilot/retry_02` and `results/angsd/nf_angsd_selection_pilot/retry_02`. The launcher explicitly sets `-work-dir` to the retry directory.
+- **Preservation:** Retain first-attempt work files, logs, published outputs, and original BAM/reference data. No previous-task resume is requested.
+- **Parameters:** Keep the documented technical-pilot settings, including the restricted-region depth multiplier `0.001006966`, with selection and LD pruning disabled.
+- **Scientific limitation:** These pilot results are for workflow validation, not biological inference.
+- **Status:** Retry 2 configuration and Nextflow preview validated; no retry job submitted yet.
+- **Affected files:** `config/angsd/nf_angsd_selection_pilot_retry02.yaml`, `workflows/03_angsd/matched_temporal/run_nf_angsd_selection_pilot_retry02.sbatch`, and `docs/decisions.md`.

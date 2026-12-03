@@ -1,0 +1,21 @@
+# Second technical pilot attempt; preserve first run
+# Technical pilot for pinned PIRE nf-angsd-selection
+# Not approved for biological inference
+
+samplesheet: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/manifests/angsd_selection_pilot_catbalogan.csv"
+
+contigs: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/manifests/angsd_selection_pilot_contigs.txt"
+
+reference: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/data/reference/GCA_049176735.1/GCA_049176735.1.fasta"
+
+bed_file: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/manifests/angsd_selection_pilot_sites.txt"
+
+outdir: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/results/angsd/nf_angsd_selection_pilot/retry_02"
+
+species: "OchPilot"
+
+min_ind_frac: 0.70
+max_depth_mult: 0.001006966
+
+ld_prune: false
+run_selection: false

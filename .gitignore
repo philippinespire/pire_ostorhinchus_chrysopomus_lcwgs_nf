@@ -18,3 +18,7 @@ nf-pipelines/
 
 # Generated ANGSD pilot outputs
 /results/angsd/pilot_two_samples_*/
+
+# PIRE nf-angsd-selection technical pilot outputs
+/work/angsd/nf_angsd_selection_pilot/
+/results/angsd/nf_angsd_selection_pilot/

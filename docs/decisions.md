@@ -246,3 +246,20 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Evidence location:** `results/mapping_qc/nf_trim_generode/README.md`, `results/mapping_qc/nf_trim_generode/nf_trim_generode_qc_master_278.tsv`, and `scripts/qc/nf_trim_generode/`.
 - **Affected files:** `docs/pipeline.md`, `docs/decisions.md`, `results/mapping_qc/nf_trim_generode/`, and `scripts/qc/nf_trim_generode/`.
 - **Analyst:** `tburris`
+
+
+### 2026-12-02 — Official PIRE ANGSD technical pilot configuration
+
+- **Decision:** Prepare a technical pilot using the official PIRE `nf-angsd-selection` Nextflow workflow, pinned to commit `7875891fc158ef55b35007fb298c2f2cd6ee600e`.
+- **Rationale:** Validate workflow execution and software compatibility on Wahab before attempting broader genomic analyses.
+- **Pilot samples:** Eight Catbalogan individuals, comprising four historical and four contemporary samples selected for this technical test.
+- **Genomic scope:** One reference contig, with the inclusion-site mask restricted to the first 100 kb. The mask contains 66,347 permitted positions.
+- **Inputs:** Existing BAMs and reference files remain at their established locations. No raw data or production outputs are moved or altered.
+- **Parameters:** `min_ind_frac=0.70`, `max_depth_mult=10`, `ld_prune=false`, and `run_selection=false`.
+- **Execution:** SLURM `main` partition, `testwahab` profile, default 4 CPUs and 16 GB RAM per process. The Conda recipe uses an absolute path.
+- **Isolation:** Pilot Nextflow work and result directories are located under the species repository and excluded from Git.
+- **Upstream workflow:** No modifications to the pinned PIRE pipeline. The previously prepared standalone ANGSD pilot script is retained but superseded for this test.
+- **Important limitation:** The upstream depth-threshold calculation uses genome-wide mapped-read estimates divided by the supplied BED target length. Restricting the BED to a small pilot region can inflate the calculated maximum-depth threshold. Consequently, pilot depth-filter results are not suitable for biological inference.
+- **Additional review:** Historical BAM rescaling choices must be reviewed before the full analysis. No permanent sample exclusions or biological filtering decisions are approved by this pilot.
+- **Status:** Configuration validated; pilot not yet submitted.
+- **Affected files:** `.gitignore`, `config/angsd/nf_angsd_selection_pilot.yaml`, `config/angsd/nf_angsd_selection_pilot.config`, and ANGSD pilot manifests.

@@ -15,3 +15,6 @@ nf-pipelines/
 /.nextflow.log*
 /logs/nf_trim_generode/*.log
 /reports/nf_trim_generode/
+
+# Generated ANGSD pilot outputs
+/results/angsd/pilot_two_samples_*/

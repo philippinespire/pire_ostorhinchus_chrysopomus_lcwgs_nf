@@ -12,6 +12,31 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Configurations, manifests, scripts, or results that changed.
 - **Analyst:** Name or initials.
 
+### 2026-12-02 — Prepare initial ANGSD pilot
+
+- **Decision:** Prepare a two-individual ANGSD technical pilot
+  using OchACan007 and OchCCat037 over the first 100,000 bases
+  of reference contig JBMBXP010000001.1.
+- **Purpose:** Validate BAM reading, reference compatibility,
+  indexed inclusion-sites filtering, and ANGSD execution.
+- **Software:** ANGSD 0.940-dirty (HTSlib 1.21), using the
+  existing production Conda environment.
+- **Parameters:** `-GL 2`, `-minMapQ 25`, `-minQ 30`,
+  `-remove_bads 1`, `-doMajorMinor 1`, `-doMaf 1`,
+  `-doCounts 1`, and two threads.
+- **Inputs:** Two final realigned BAMs, the reference FASTA,
+  and the indexed GenErode inclusion-sites file.
+- **Outputs:** New repository under
+  `results/angsd/pilot_two_samples_<SLURM_JOB_ID>/`.
+- **Interpretation:** Technical validation only. These samples
+  are not a matched temporal comparison. No biological inclusion
+  criteria or final ANGSD methods have been approved.
+- **Status:** Script prepared and syntax-checked; not submitted.
+- **Affected files:**
+  `workflows/03_angsd/all_samples/run_pilot_two_samples.sbatch`,
+  `.gitignore`, and `docs/decisions.md`.
+- **Analyst:** `tburris`
+
 ### 2026-12-02 — Create validated 278-sample ANGSD BAM manifest
 
 - **Decision:** Populate `manifests/bam_list_all.txt` with the

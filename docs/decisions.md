@@ -12,6 +12,25 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Configurations, manifests, scripts, or results that changed.
 - **Analyst:** Name or initials.
 
+### 2026-12-02 — Create validated 278-sample ANGSD BAM manifest
+
+- **Decision:** Populate `manifests/bam_list_all.txt` with the
+  278 final realigned BAM paths from the validated inclusion-depth
+  manifest, preserving sample order.
+- **Rationale:** Establish a reproducible BAM input list for downstream
+  ANGSD analyses while retaining production files in their original
+  locations.
+- **Evidence:** Verified 278 unique samples, 278 nonempty BAM files,
+  278 nonempty BAM indexes, no malformed records, and complete agreement
+  between the QC manifest and production BAM directory.
+- **Affected files:** `manifests/bam_list_all.txt`.
+- **Dependency:** BAM paths currently reference the original GenErode
+  production directory. The manifest must be updated and revalidated
+  if production data are relocated.
+- **Interpretation:** This confirms input-file availability, not
+  biological sample suitability. No samples were excluded.
+- **Analyst:** `tburris`
+
 ### 2026-12-02 — Preserve final GenErode QC validation artifacts
 
 - **Decision:** Preserve the historical trim-length record (98 bp)

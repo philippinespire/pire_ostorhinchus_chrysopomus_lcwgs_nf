@@ -371,3 +371,13 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Evidence:** `reports/angsd/trace-8268030.txt`, `logs/angsd/och_angsd_r3_resume-8268030.out`, and `results/angsd/nf_angsd_selection_pilot/retry_03/`.
 - **Affected files:** `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Full-reference ANGSD analysis scope
+
+- **Decision:** Prepare the full ANGSD analysis using all 278 planned individuals (101 historical and 177 contemporary) and all 235,263 sequences in reference assembly GCA_049176735.1. Final sample inclusion remains subject to BAM availability and quality control.
+- **Reference scope:** Preserve every reference sequence in the full-analysis contig manifest, without a minimum-length cutoff.
+- **Site eligibility:** Use the validated existing repeat-masked site file as the candidate eligibility mask. It contains 658,880,477 eligible bases across 226,536 reference sequences. The remaining 8,727 reference sequences have no eligible intervals in that file; their treatment must be explicit in the downstream analysis.
+- **Execution requirement:** Review and address upstream per-contig scheduling and expanded-site indexing before submitting a full-reference run. Including all sequences in the manifest does not establish that the current workflow can process them efficiently.
+- **Pilot preservation:** Keep the successful eight-individual, 100-kb Retry 3 configuration and results unchanged.
+- **Affected files:** `manifests/angsd_selection_all_reference_contigs.txt`; `docs/decisions.md`.
+- **Analyst:** TB.

@@ -301,3 +301,14 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Upstream preservation:** Official PIRE commit `7875891fc158ef55b35007fb298c2f2cd6ee600e` remains unchanged.
 - **Status:** Pilot parameter adjusted; not yet submitted.
 - **Affected files:** `config/angsd/nf_angsd_selection_pilot.yaml` and `docs/decisions.md`.
+
+
+### 2026-12-03 — ANGSD BAM-list correction execution validation
+
+- **Issue:** The original `printf` afterScript introduced a whitespace-only final line because of Groovy newline interpretation.
+- **Correction:** Replace the newline append command with `echo >> "$bamlist"` in the species-specific Nextflow configuration.
+- **Validation:** Actual Nextflow smoke-test outputs contain 8 total, 4 historical, and 4 modern BAM records. All files end with a newline and contain no blank or whitespace-only records.
+- **Test-harness issue:** SLURM job `8266070` exited 1 because its Python assertion checked for a literal backslash-n rather than a newline. Independent validation of all three generated files passed.
+- **Upstream preservation:** Official PIRE pipeline commit `7875891fc158ef55b35007fb298c2f2cd6ee600e` remains unchanged.
+- **Status:** BAM-list correction validated during actual execution. Original pilot canceled; restart not yet submitted.
+- **Affected files:** `config/angsd/nf_angsd_selection_pilot.config` and `docs/decisions.md`.

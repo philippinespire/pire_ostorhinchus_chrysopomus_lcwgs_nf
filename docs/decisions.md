@@ -277,3 +277,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Outstanding validation:** Confirm task-level software and module compatibility, including upstream process selectors, before submission.
 - **Status:** Launcher created and shell syntax validated; no jobs submitted.
 - **Affected files:** `workflows/03_angsd/matched_temporal/run_nf_angsd_selection_pilot.sbatch`, `.gitignore`, and `docs/decisions.md`.
+
+
+### 2026-12-03 — PIRE ANGSD pilot BAM-list newline correction
+
+- **Issue:** The pinned upstream `COLLECT_BAM_ALL` and `COLLECT_BAM_POP` processes remove the final newline from generated BAM lists using `head -c -1`.
+- **Consequence:** Downstream `wc -l` and `while read` commands can undercount individuals or omit the final BAM from depth-threshold calculations.
+- **Decision:** Apply a species-specific Nextflow `afterScript` override to restore a missing final newline in generated BAM lists.
+- **Upstream preservation:** Keep the official PIRE `nf-angsd-selection` source at commit `7875891fc158ef55b35007fb298c2f2cd6ee600e` unchanged.
+- **Validation:** Nextflow 23.10.1 resolves the override. Temporary-file tests passed for lists containing 8, 4, and 4 records. Repeated execution did not duplicate newlines.
+- **Remaining validation:** Confirm the correction executes successfully within actual Nextflow tasks. The pilot has not yet been submitted.
+- **Scientific limitation:** The restricted pilot's maximum-depth calculation remains unsuitable for biological inference.
+- **Affected files:** `config/angsd/nf_angsd_selection_pilot.config` and `docs/decisions.md`.

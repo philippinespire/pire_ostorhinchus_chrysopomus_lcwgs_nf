@@ -337,3 +337,13 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Limitations:** This is a technical pipeline-validation run, not an approved biological analysis. The restricted 100-kb region, eight-individual sample subset, and pilot-specific `max_depth_mult: 0.001006966` are not transferable to the full dataset without separate methodological review. The successful smoke test validates one population SAF task; completion of the full Retry 3 diversity and FST workflow remains unverified.
 - **Affected files:** `config/angsd/nf_angsd_selection_pilot_retry03.config`; `config/angsd/nf_angsd_selection_pilot_retry03.yaml`; `workflows/03_angsd/matched_temporal/run_nf_angsd_selection_pilot_retry03.sbatch`; `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Retry 3 isolated R plotting dependencies
+
+- **Decision:** Use a species-specific `beforeScript` override of the `Rscript` command for `ANGSD_FST` and `PLOT_PI_DIVERSITY` in the Retry 3 technical pilot. Do not change the Conda environment used by ANGSD or `realSFS`.
+- **Rationale:** The original nf-angsd-selection Conda environment provides the required genomics executables but lacks `ggplot2`, `dplyr`, and `boot`. The initial Retry 3 run failed during FST plotting after successfully calculating FST statistics.
+- **Environment:** An isolated R 4.5.2 environment was created at `work/angsd/nf_angsd_selection_pilot/r_plotting_env` using `conda create --prefix <environment-path> --override-channels --channel conda-forge r-base=4.5.2 r-tidyverse r-boot`.
+- **Validation:** SLURM installation job 8267589 completed successfully. All required R packages loaded. FST plotting smoke-test job 8267956 completed successfully using the official PIRE plotting script and actual Retry 3 FST windows. It generated a valid 3600 × 1500 PNG. Warnings about packages built under R 4.5.3 were nonfatal in this test.
+- **Scope:** The override applies only to the Retry 3 technical pilot. It does not modify the official PIRE pipeline, original ANGSD environment, or existing genomic outputs. This pilot is not intended for biological inference.
+- **Affected files:** `config/angsd/nf_angsd_selection_pilot_retry03.config`; `docs/decisions.md`.
+- **Analyst:** TB.

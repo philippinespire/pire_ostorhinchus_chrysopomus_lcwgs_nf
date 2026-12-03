@@ -263,3 +263,17 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Additional review:** Historical BAM rescaling choices must be reviewed before the full analysis. No permanent sample exclusions or biological filtering decisions are approved by this pilot.
 - **Status:** Configuration validated; pilot not yet submitted.
 - **Affected files:** `.gitignore`, `config/angsd/nf_angsd_selection_pilot.yaml`, `config/angsd/nf_angsd_selection_pilot.config`, and ANGSD pilot manifests.
+
+
+### 2026-12-02 — Dedicated ANGSD pilot SLURM launcher
+
+- **Decision:** Create a separate SLURM launcher for the official PIRE `nf-angsd-selection` technical pilot.
+- **Pipeline:** Pinned upstream commit `7875891fc158ef55b35007fb298c2f2cd6ee600e`; upstream source unchanged.
+- **Driver resources:** SLURM `main` partition, 2 CPUs, 16 GB RAM, exclusive node allocation, and the two previously excluded nodes.
+- **Analysis resources:** The species-specific `testwahab` override specifies 4 CPUs and 16 GB RAM by default; process-specific exceptions may apply.
+- **Software:** Nextflow 23.10.1 and the user's existing Miniconda installation.
+- **Isolation:** Use dedicated ANGSD work, Conda cache, logs, reports, and results paths. Do not reuse the GenErode recovery session or production work cache.
+- **Scientific limitation:** The restricted 100 kb pilot is for technical validation only. Its depth-threshold calculation is not representative of the full analysis.
+- **Outstanding validation:** Confirm task-level software and module compatibility, including upstream process selectors, before submission.
+- **Status:** Launcher created and shell syntax validated; no jobs submitted.
+- **Affected files:** `workflows/03_angsd/matched_temporal/run_nf_angsd_selection_pilot.sbatch`, `.gitignore`, and `docs/decisions.md`.

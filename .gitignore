@@ -22,3 +22,12 @@ nf-pipelines/
 # PIRE nf-angsd-selection technical pilot outputs
 /work/angsd/nf_angsd_selection_pilot/
 /results/angsd/nf_angsd_selection_pilot/
+
+# Generated ANGSD SLURM and Nextflow reports
+/logs/angsd/*.out
+/logs/angsd/*.err
+/logs/angsd/nextflow-*.log
+/reports/angsd/report-*.html
+/reports/angsd/trace-*.txt
+/reports/angsd/timeline-*.html
+/reports/angsd/dag-*.html

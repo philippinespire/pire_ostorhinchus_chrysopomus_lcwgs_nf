@@ -357,3 +357,17 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Scope:** Eight-individual, 100-kb technical pilot only. No biological conclusions are authorized from this recovery run.
 - **Affected files:** `workflows/03_angsd/matched_temporal/run_nf_angsd_selection_pilot_retry03_resume.sbatch`; `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Retry 3 technical pilot completed and validated
+
+- **Status:** Complete — technical pipeline execution and published-output integrity verified.
+- **Execution:** Controlled Retry 3 Nextflow recovery completed on 2026-12-03. SLURM driver 8268030 exited successfully (0:0). Nextflow 23.10.1 reported 25 successful tasks: 20 CACHED and five newly COMPLETED, with no failed or aborted tasks in the recovery trace.
+- **Recovery:** Reused original Nextflow session `bcde3d04-bf10-4c00-9c4e-21917a10b02d`. The isolated R plotting override resolved the previous ANGSD_FST failure without changing the pinned upstream PIRE pipeline or original ANGSD Conda environment.
+- **FST validation:** Published global FST statistics, Manhattan PNG, and nonempty FST data/index files. The compressed FST data passed `gzip -t`.
+- **Diversity validation:** Published historic and modern SFS and diversity estimates, a pi summary TSV, and the historic-versus-modern diversity PNG. Plotting exited successfully; minor zero-length-arrow warnings were observed.
+- **PCAngsd validation:** Published covariance and admixture data, plus PCA and admixture PDF plots. PCAngsd and both downstream plotting processes completed successfully.
+- **Output audit:** Required FST, diversity, and PCAngsd outputs verified present and nonempty. Both PNGs passed image-header checks in the preceding audit. The selection-disabled pilot produced an empty `selected_loci.pos`; this does not represent a selection result.
+- **Scope and limitations:** Restricted 100-kb region on contig `JBMBXP010000001.1`, with eight Catbalogan individuals (four historical and four contemporary). Pilot-specific depth parameters and the restricted sample/region are not approved for full-dataset inference. Successful technical execution does not establish biologically meaningful estimates for the thesis.
+- **Evidence:** `reports/angsd/trace-8268030.txt`, `logs/angsd/och_angsd_r3_resume-8268030.out`, and `results/angsd/nf_angsd_selection_pilot/retry_03/`.
+- **Affected files:** `docs/decisions.md`.
+- **Analyst:** TB.

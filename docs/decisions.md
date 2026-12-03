@@ -347,3 +347,13 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Scope:** The override applies only to the Retry 3 technical pilot. It does not modify the official PIRE pipeline, original ANGSD environment, or existing genomic outputs. This pilot is not intended for biological inference.
 - **Affected files:** `config/angsd/nf_angsd_selection_pilot_retry03.config`; `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Retry 3 controlled Nextflow recovery
+
+- **Decision:** Create a separate Retry 3 SLURM resume launcher that explicitly resumes Nextflow session `bcde3d04-bf10-4c00-9c4e-21917a10b02d` using the original launch/work directory, pilot configuration, parameters, and pinned upstream PIRE revision.
+- **Rationale:** Initial Retry 3 SLURM job 8267323 ended after 20 completed, one failed, and two aborted Nextflow tasks. The FST task failed when its R plotting dependencies were missing. The isolated plotting environment and species-specific override were subsequently validated and committed as `609699f`.
+- **Recovery safeguard:** Require the original session cache to exist before launching. Keep the original Retry 3 launcher unchanged. Use a distinct SLURM job name and job-specific reports, traces, and logs.
+- **Validation required:** Confirm the affected plotting tasks execute successfully, that the intended isolated R executable is invoked, and which previously completed tasks Nextflow reports as `CACHED`. Cache reuse is not guaranteed simply because the session directory exists.
+- **Scope:** Eight-individual, 100-kb technical pilot only. No biological conclusions are authorized from this recovery run.
+- **Affected files:** `workflows/03_angsd/matched_temporal/run_nf_angsd_selection_pilot_retry03_resume.sbatch`; `docs/decisions.md`.
+- **Analyst:** TB.

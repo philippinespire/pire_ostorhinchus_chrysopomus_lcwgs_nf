@@ -381,3 +381,13 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Pilot preservation:** Keep the successful eight-individual, 100-kb Retry 3 configuration and results unchanged.
 - **Affected files:** `manifests/angsd_selection_all_reference_contigs.txt`; `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Complete six-population ANGSD sample manifest
+
+- **Decision:** Use `manifests/angsd_selection_all_samples.csv` as the complete six-population input inventory for the planned full ANGSD analysis.
+- **Sample scope:** 278 unique individuals: 101 historical (ACan=24, ACat=41, ATum=36) and 177 contemporary (CBur=64, CCat=63, CTum=50).
+- **Validation:** Every recorded BAM and index was found during manifest construction. All 190 existing matched-site sample records agree with the complete manifest. This step did not repeat BAM-integrity testing.
+- **Matched-site preservation:** Retain `manifests/angsd_selection_matched_temporal.csv` as the separate 190-individual Catbalogan/Tumindao dataset. Canmahala Bay and Port Busin are distinct sampling sites and must not be treated as a directly matched temporal locality.
+- **Reference scope:** Retain the previously documented full-reference manifest containing all 235,263 sequences from GCA_049176735.1. Final filtering and execution configuration remain separate decisions.
+- **Affected files:** `manifests/angsd_selection_all_samples.csv`; `docs/decisions.md`.
+- **Analyst:** TB.

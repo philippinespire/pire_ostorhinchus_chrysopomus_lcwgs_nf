@@ -12,6 +12,26 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Configurations, manifests, scripts, or results that changed.
 - **Analyst:** Name or initials.
 
+### 2026-12-02 — Preserve final GenErode QC validation artifacts
+
+- **Decision:** Preserve the historical trim-length record (98 bp)
+  and final BAM validation scripts in the new species repository.
+  Retain production BAMs, reference files, and Nextflow caches
+  in their original locations.
+- **Rationale:** Consolidate reproducibility materials without
+  disrupting existing production paths or restructuring the repository.
+- **Evidence:** Verified historical trim-length file; identical
+  recovery launchers; identical QC master data for all 278
+  individuals after whitespace normalization; final QC report.
+- **Affected files:**
+  - `results/mapping_qc/nf_trim_generode/historical_trimlength.txt`
+  - `scripts/qc/nf_trim_generode/validate_bams_v2.sbatch`
+  - `scripts/qc/nf_trim_generode/validate_bam_indexes.sbatch`
+- **Limitation:** The original exploratory mapDamage aggregation
+  script was not located in the directories or saved Bash history
+  searched. The underlying per-sample reports remain available.
+- **Analyst:** `tburris`
+
 ### 2026-11-10 — OchACan008 LH00328 historical PASS1 mapping resources increased
 
 - **Decision:** Request 16 CPUs and 96 GB for `BWA_MERGED_PASS1` on `OchACan008_Ex1-8A-lcwgs-1_RG-OchACan008-LH00328-276-22KKJLLT3-L2-8A-B1`. Other merged PASS1 mappings retain four CPUs and 32 GB on the first attempt, with 64 GB on retry.

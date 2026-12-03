@@ -1,0 +1,17 @@
+# DRAFT ONLY — DO NOT SUBMIT TO NEXTFLOW
+# Full O. chrysopomus input paths.
+#
+# Production execution is blocked pending:
+# - scalable handling of all reference sequences
+# - population/site-filtering decisions
+# - matched versus unmatched temporal analysis handling
+# - finalized analysis parameters and resources
+#
+# No filtering parameters are approved by this file.
+
+samplesheet: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/manifests/angsd_selection_all_samples.csv"
+contigs: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/manifests/angsd_selection_all_reference_contigs.txt"
+reference: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/data/reference/GCA_049176735.1/GCA_049176735.1.fasta"
+bed_file: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_GCA_049176735.1/results/data/reference/GCA_049176735.1.repma.angsd.txt"
+outdir: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/results/angsd/nf_angsd_selection_full_278"
+species: "Och"

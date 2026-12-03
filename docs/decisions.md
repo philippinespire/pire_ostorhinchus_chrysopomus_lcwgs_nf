@@ -391,3 +391,34 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Reference scope:** Retain the previously documented full-reference manifest containing all 235,263 sequences from GCA_049176735.1. Final filtering and execution configuration remain separate decisions.
 - **Affected files:** `manifests/angsd_selection_all_samples.csv`; `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Isolate full ANGSD workflow changes
+
+- **Decision:** Create a species-specific copy of the pinned `nf-angsd-selection` implementation under `workflows/03_angsd/full_278/nf_angsd_selection_species/` for production development.
+- **Source revision:** `7875891fc158ef55b35007fb298c2f2cd6ee600e`.
+- **Reason:** Full-reference execution requires scalable contig scheduling, site-index handling, and scientifically appropriate population comparisons that cannot be addressed solely with the existing pilot configuration.
+- **Current status:** Development scaffold only; not approved for execution. No production filtering thresholds or resources have been finalized.
+- **Preservation:** Keep the official upstream checkout, successful Retry 3 workflow, and all previous outputs unchanged.
+- **Affected files:** `workflows/03_angsd/full_278/`; `docs/decisions.md`.
+- **Analyst:** TB.
+
+### 2026-12-03 — Reuse indexed ANGSD intervals in species workflow
+
+- **Decision:** Modify the isolated species-specific `INDEX_BED_SITES` process to accept an existing three-column ANGSD interval file and its matching `.bin` and `.idx` files.
+- **Reason:** Avoid expanding 658,880,477 eligible genomic positions into individual-position text records.
+- **Implementation:** The full-analysis workflow stages the interval file and indexes together, preserving the existing output channel names.
+- **Validation required:** Test the renamed index files against the original indexed interval file and verify downstream compatibility before production execution.
+- **Status:** Development only; not approved for production.
+- **Affected files:** `workflows/03_angsd/full_278/nf_angsd_selection_species/main.nf`; `workflows/03_angsd/full_278/nf_angsd_selection_species/modules/angsd_gl.nf`; `workflows/03_angsd/full_278/README.md`; `docs/decisions.md`.
+- **Analyst:** TB.
+
+### 2026-12-03 — Validate ANGSD site-index alias
+
+- **Test:** SLURM job `8272184`; ANGSD 0.940-dirty; two contemporary Catbalogan BAMs; reference region `JBMBXP010000001.1:1-100000`.
+- **Result:** Original and renamed indexed interval files produced identical decompressed MAF output: 67,436 sites analyzed and 34,150 retained.
+- **Conclusion:** Index copying and renaming passed this bounded ANGSD compatibility test.
+- **Limitations:** Downstream workflow compatibility, genome-wide behavior, and index freshness remain unverified. ANGSD reported newer timestamps for the original mask and selected BAMs relative to their indexes.
+- **Next development:** Implement scalable region batching while preserving all 278 individuals and 235,263 reference sequences.
+- **Status:** Species-specific workflow remains development-only; no production execution approved.
+- **Affected files:** `docs/decisions.md`.
+- **Analyst:** TB.

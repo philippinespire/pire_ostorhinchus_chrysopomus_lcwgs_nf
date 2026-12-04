@@ -544,3 +544,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Status:** Development only; no ANGSD execution.
 - **Preservation:** Pinned upstream, successful Retry 3, and 209 completed pooled technical ANGSD batches remain unchanged.
 - **Analyst:** TB.
+
+### 2026-12-04 — Remove universal intersection from genome-wide SNP site library
+
+- **Decision:** Source genome-wide PCAngsd candidate SNP positions directly from ANGSD SNP discovery, not the six-population intersection.
+- **Site representation:** Convert discovered SNP records to sorted, unique two-column chromosome-position lists.
+- **Retained behavior:** Preserve optional LD pruning and provisional ACER-based selected-site exclusion.
+- **Separation:** Keep population diversity and temporal FST callable-site inputs independent of the genome-wide SNP library.
+- **Scientific limitations:** The pooled 70% minInd threshold, LD-pruning implementation, selection-output interpretation, and runtime behavior remain under review.
+- **Status:** Development only; no biological analysis executed.
+- **Affected files:** Species-specific `main.nf`, `modules/filter_sites.nf`, workflow README, and `docs/decisions.md`.
+- **Preservation:** Pinned upstream, Retry 3, and the 209 completed technical ANGSD batches remain unchanged.
+- **Analyst:** TB.

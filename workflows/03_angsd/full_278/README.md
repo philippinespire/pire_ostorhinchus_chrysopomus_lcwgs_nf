@@ -265,3 +265,30 @@ scientific validation.
 
 This change does not reuse or rerun the previously
 completed 209 pooled technical MAF batches.
+
+## Genome-wide SNP site library without universal intersection
+
+`PREPARE_SITE_SETS` now receives genome-wide SNP positions
+from `ANGSD_EXTRACT_SITES`, without requiring sites to pass
+independently across all six populations.
+
+The site library converts ANGSD-discovered SNP records into
+sorted, unique chromosome-position pairs, retains LD-pruned
+SNPs when pruning is enabled, and provisionally excludes
+positions identified by the existing ACER FDR rule.
+
+The obsolete `all_callable` and `callable_neutral` outputs
+were removed from this SNP-only process. Diversity remains
+connected to its separate population-specific callable sites.
+
+The old `INTERSECT_POP_SITES` module remains available in
+the species fork for reference but is no longer invoked.
+
+Pooled minInd, ACER result parsing, LD pruning across genomic
+batches, and PCAngsd execution still need validation.
+
+The 70% minimum-individual threshold remains unchanged,
+unapproved, and potentially excessively restrictive.
+
+No genome-wide ANGSD, population analysis, or other
+biological analysis was executed by this development change.

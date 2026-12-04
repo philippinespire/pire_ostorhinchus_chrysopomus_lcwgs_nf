@@ -26,7 +26,7 @@ include { ANGSD_GL_ALL; ANGSD_COLLECT_OUTPUT; ANGSD_EXTRACT_SITES; INDEX_BED_SIT
 include { COLLECT_BAM_ALL; COLLECT_BAM_POP                                          } from './modules/collect_bam.nf'
 include { PCANGSD; PLOT_PCANGSD; PLOT_ADMIXTURE                                     } from './modules/pcangsd.nf'
 include { CALC_POP_THRESHOLDS; QC_POP_SITES_CONTIG; GATHER_POP_SITES                } from './modules/angsd_gl_pop.nf'
-include { INTERSECT_POP_SITES; INTERSECT_TEMPORAL_SITES; INDEX_POP_SITES; ANGSD_GL_POP                                         } from './modules/angsd_gl_pop.nf'
+include { INTERSECT_TEMPORAL_SITES; INDEX_POP_SITES; ANGSD_GL_POP                                         } from './modules/angsd_gl_pop.nf'
 include { ANGSD_DIVERSITY; PLOT_PI_DIVERSITY                                        } from './modules/angsd_diversity.nf'
 include { LD_PRUNE_CONTIG; MERGE_PRUNED_SITES; SUBSET_BEAGLE                        } from './modules/ld_prune.nf'
 include { PREPARE_SITE_SETS                                                         } from './modules/filter_sites.nf'
@@ -117,16 +117,8 @@ workflow {
 
     INTERSECT_TEMPORAL_SITES(ch_temporal_site_pairs)
 
-    // 5. Intersect site lists across historical and modern populations
-    // Keep region/era metadata on the upstream site channel.
-    // The legacy six-way intersection is temporarily preserved.
-    ch_all_passing_pos = GATHER_POP_SITES.out.passing_pos
-        .map { region, era, pos -> pos }
-        .collect()
-    INTERSECT_POP_SITES(ch_all_passing_pos)
-    ch_intersect_bundle = INTERSECT_POP_SITES.out.pos
-        .combine(INTERSECT_POP_SITES.out.bin)
-        .combine(INTERSECT_POP_SITES.out.idx)
+    // 5. No universal six-population intersection is used.
+    // Population and temporal callable-site sets remain separate.
 
     // 6. Population SAF/MAF analyses use their own callable sites.
     // Require exactly matching region and era keys.
@@ -173,8 +165,9 @@ workflow {
     }
 
      // 10. Generate Site Set Libraries for downstream uses
+    // Genome-wide SNP site library, independent of
+    // population-specific and temporal callable-site sets.
     PREPARE_SITE_SETS(
-        INTERSECT_POP_SITES.out.pos,
         sites.snps,
         ch_pruned_pos,
         ch_chisq_results

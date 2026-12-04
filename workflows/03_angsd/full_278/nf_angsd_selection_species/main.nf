@@ -138,9 +138,10 @@ workflow {
 
     ANGSD_GL_POP(ch_pop_gl_inputs, ch_ref)
 
-    // 7. Run ANGSD_GL_ALL to identify SNPs (uses SNP_pval 1e-6)
-    // only consider the sites that pass the depth and minind QC filters in both historical and modern populations (i.e. the intersected site set)
-    genotypes = ANGSD_GL_ALL(region_batches, bamlist.first(), ch_intersect_bundle.first(), ch_ref)
+    // 7. Genome-wide SNP discovery starts from the validated
+    // indexed reference mask, not the six-population intersection.
+    // Existing quality and SNP filters remain; minInd requires review.
+    genotypes = ANGSD_GL_ALL(region_batches, bamlist.first(), ch_sites_bundle.first(), ch_ref)
 
     mafs = genotypes.mafs.map { contig, file -> file }.collect()
     beagle = genotypes.beagle.map { contig, file -> file }.collect()

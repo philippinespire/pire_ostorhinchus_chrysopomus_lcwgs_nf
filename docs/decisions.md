@@ -532,3 +532,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Species-specific `main.nf`, `modules/angsd_diversity.nf`, workflow README, and `docs/decisions.md`.
 - **Preservation:** Pinned upstream, Retry 3, and all 209 completed technical ANGSD batches remain unchanged.
 - **Analyst:** TB.
+
+### 2026-12-04 — Decouple genome-wide SNP discovery from six-population intersection
+
+- **Decision:** Supply `ANGSD_GL_ALL` with the validated indexed reference-mask site bundle rather than the universal six-population passing-site intersection.
+- **Rationale:** SNP discovery across the full sample set should not depend on every population independently passing site QC.
+- **Unchanged filters:** Retain existing mapping/base quality, SNP significance, maximum depth, and minimum-individual settings during this structural change.
+- **Scientific limitation:** The 70% minimum-individual threshold is not approved for final biological analyses and could be excessively restrictive with low-coverage samples.
+- **Outstanding:** The legacy intersection remains in `PREPARE_SITE_SETS`; revise genome-wide SNP/PCAngsd site selection and validate runtime behavior.
+- **Affected files:** Species-specific `main.nf`, workflow README, and `docs/decisions.md`.
+- **Status:** Development only; no ANGSD execution.
+- **Preservation:** Pinned upstream, successful Retry 3, and 209 completed pooled technical ANGSD batches remain unchanged.
+- **Analyst:** TB.

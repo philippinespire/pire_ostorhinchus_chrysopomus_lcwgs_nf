@@ -242,3 +242,26 @@ for workflow compatibility; its outputs are provisional
 until a defensible temporal comparison design is validated.
 
 No biological thresholds have been changed.
+
+## Genome-wide SNP discovery site source
+
+`ANGSD_GL_ALL` now receives the validated indexed
+reference-mask site bundle, rather than the intersection
+of callable sites across all six populations.
+
+Its existing ANGSD quality filters, SNP significance
+threshold, and minimum-individual setting remain unchanged.
+
+The current minimum-individual setting of 70% is a
+development default, not an approved final threshold.
+
+`PREPARE_SITE_SETS` still uses the legacy six-population
+intersection. Therefore the downstream PCAngsd site library
+has not yet been decoupled from that intersection.
+
+Genome-wide genotype-likelihood execution, LD pruning,
+site extraction, and PCAngsd still require runtime and
+scientific validation.
+
+This change does not reuse or rerun the previously
+completed 209 pooled technical MAF batches.

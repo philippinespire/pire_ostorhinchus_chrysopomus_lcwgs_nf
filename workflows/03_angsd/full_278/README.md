@@ -55,3 +55,44 @@ intervals, not a two-column list of individual positions.
 **Validation status:** Implementation complete; technical
 equivalence and compatibility with downstream modules have
 not yet been established. Do not submit production runs.
+
+## Reference-region batching
+
+The species-specific script `scripts/build_region_batches.py`
+partitions the full reference into nonoverlapping ANGSD `-rf`
+region files.
+
+Initial target: 5,000,000 reference bases per batch.
+
+The validated GCA_049176735.1 reference produces 209 batches.
+All 235,263 sequences and all 1,040,770,694 reference bases
+are represented exactly once.
+
+Large reference sequences may be divided across batches.
+Smaller sequences are grouped without dropping any sequence.
+
+The batch generator uses reference length, not inferred
+coverage or eligible-site density.
+
+This batching implementation has not yet been integrated
+into the Nextflow processes. The files are development
+inputs only until ANGSD `-rf` execution is validated.
+
+## Genome-wide technical MAF array
+
+`run_full278_maf_array.sbatch` runs ANGSD with the complete
+278-individual BAM list and the indexed repeat-masked site file.
+
+The initial complete-reference technical analysis uses 209
+nonoverlapping 5-Mb-or-smaller genomic batches. Batches 1
+and 208 were completed successfully before array submission.
+
+The remaining 207 tasks use SLURM array indices 2-207,209,
+throttled to a maximum of three simultaneous tasks.
+
+Parameters match the successful initial runs, including
+`-GL 1`, `-doMajorMinor 4`, `-doMaf 1`, and `-minInd 1`.
+
+This produces pooled MAF technical outputs, not finalized
+population-specific diversity, FST, structure, or selection
+results. Site-mask filtering still applies.

@@ -422,3 +422,26 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Status:** Species-specific workflow remains development-only; no production execution approved.
 - **Affected files:** `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-03 — Generate full-reference ANGSD region batches
+
+- **Decision:** Implement deterministic genomic-region batching in the isolated species workflow, initially targeting 5,000,000 reference bases per batch.
+- **Reference scope:** Preserve all 235,263 sequences and all 1,040,770,694 bases from GCA_049176735.1 without gaps or overlapping regions.
+- **Result:** 209 nonoverlapping batches generated and checked against the FASTA index and complete reference manifest.
+- **Purpose:** Replace impractical per-contig task scheduling with bounded ANGSD `-rf` region groups.
+- **Limitations:** Batch manifests are prepared but Nextflow integration, indexed-region execution, site filtering, and downstream merging remain to be validated.
+- **Preservation:** Pinned upstream and successful Retry 3 pilot remain unchanged.
+- **Affected files:** `workflows/03_angsd/full_278/nf_angsd_selection_species/scripts/build_region_batches.py`; `workflows/03_angsd/full_278/README.md`; `docs/decisions.md`.
+- **Analyst:** TB.
+
+### 2026-12-03 — Prepare genome-wide ANGSD MAF array
+
+- **Completed tests:** Jobs 8272231 and 8273176 both completed with exit code 0 and valid MAF outputs.
+- **Decision:** Prepare the other 207 genomic batches as a throttled SLURM array (`2-207,209%3`).
+- **Resources:** Four CPUs, 48 GB memory, and 12-hour limit per task.
+- **Inputs:** All 278 BAMs, full-reference region partition, reference FASTA, and existing indexed repeat mask.
+- **Analysis scope:** Preliminary pooled MAF calculation using `-minInd 1`; not final biological filtering or downstream population-genomic inference.
+- **Preservation:** Do not rerun completed batches 1 and 208; preserve the pinned PIRE workflow and Retry 3.
+- **Status:** Submission prepared; individual task outcomes require monitoring.
+- **Affected files:** `workflows/03_angsd/full_278/run_full278_maf_array.sbatch`, `workflows/03_angsd/full_278/README.md`, and `docs/decisions.md`.
+- **Analyst:** TB.

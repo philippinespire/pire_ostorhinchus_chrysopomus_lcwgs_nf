@@ -459,3 +459,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Preservation:** Pinned upstream, successful Retry 3 pilot, and validated pooled MAF results remain unchanged.
 - **Affected files:** Species-specific main.nf, modules/angsd_gl_pop.nf, modules/angsd_gl.nf, full-analysis draft YAML, README, and docs/decisions.md.
 - **Analyst:** TB.
+
+### 2026-12-04 — Correct population input handling
+
+- **Decision:** Use whitespace-free internal region keys while preserving original geographic names in the samplesheet.
+- **BAM lists:** Remove newline truncation from both collection processes so the threshold calculation can read every BAM entry.
+- **Configuration:** Correct both process selectors to reference `QC_POP_SITES_CONTIG`.
+- **Temporal design:** Preserve region-based historical and modern matching; Canmahala Bay and Port Busin remain unmatched across periods.
+- **Outstanding:** Validate process execution and establish appropriate population-specific and comparison-specific site filtering.
+- **Preservation:** Pinned upstream, successful Retry 3, and all completed genome-wide ANGSD outputs remain unchanged.
+- **Status:** Development only.
+- **Affected files:** Species-specific main.nf, modules/collect_bam.nf, nextflow.config, workflow README, and docs/decisions.md.
+- **Analyst:** TB.

@@ -63,7 +63,7 @@ workflow {
     // Group samples by region (index 3) and era (index 2)
     pop_bams = samples
         .groupTuple(by: [3, 2])
-        .map { sample_list, pop, era, region, bams -> tuple(region, era, bams) }
+        .map { sample_list, pop, era, region, bams -> tuple(region.replaceAll(/\s+/, '_'), era, bams) }
 
     bamlist = COLLECT_BAM_ALL(all_bams)
     bamlist_pop = COLLECT_BAM_POP(pop_bams)

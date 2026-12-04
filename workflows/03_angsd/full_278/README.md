@@ -115,3 +115,22 @@ Development only: the six-population site intersection,
 threshold propagation, output merging, and downstream
 Nextflow channel compatibility require validation before
 full biological execution.
+
+## Nextflow population input handling
+
+The original samplesheet retains natural geographic names.
+Within the workflow, spaces in region identifiers are
+replaced with underscores for safe filenames.
+
+Historical and modern records from the same region retain
+the same internal key for temporal joins.
+
+Both BAM-list collection processes preserve their final
+newline so all BAM paths can be read by shell loops.
+
+The Nextflow configuration selectors now reference the
+actual `QC_POP_SITES_CONTIG` process name.
+
+These corrections require runtime validation. The
+six-population site intersection and population-specific
+filtering strategy remain unresolved.

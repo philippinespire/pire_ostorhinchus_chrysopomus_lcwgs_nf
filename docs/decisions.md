@@ -507,3 +507,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Species-specific `main.nf`, `modules/angsd_gl_pop.nf`, workflow README, and `docs/decisions.md`.
 - **Preservation:** Pinned upstream, Retry 3, and all 209 completed technical ANGSD batches remain unchanged.
 - **Analyst:** TB.
+
+### 2026-12-04 — Route temporal FST through matched sites
+
+- **Decision:** Join historical-modern SAF pairs to their matching region-specific indexed callable-site intersections.
+- **Temporal comparisons:** Catbalogan (ACat/CCat) and Tumindao (ATum/CTum).
+- **Unmatched populations:** Canmahala Bay and Port Busin remain available for population analyses but are not treated as temporal pairs.
+- **Scientific limitation:** The FST site sets are shared callable positions, not yet finalized neutral or LD-filtered loci.
+- **Outstanding:** Review neutrality filtering, diversity site sets, genome-wide SNP filtering, and execution behavior.
+- **Thresholds:** Existing development thresholds remain unchanged and are not approved for final inference.
+- **Affected files:** Species-specific `main.nf`, `modules/angsd_fst.nf`, workflow README, and `docs/decisions.md`.
+- **Preservation:** Original pinned upstream, Retry 3, and the 209 completed ANGSD technical batches remain unchanged.
+- **Analyst:** TB.

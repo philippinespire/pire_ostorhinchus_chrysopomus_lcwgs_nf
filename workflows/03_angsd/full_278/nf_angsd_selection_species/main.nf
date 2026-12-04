@@ -222,11 +222,16 @@ workflow {
     // Join on region key (region)
     ch_fst_pairs = ch_saf_hist.join(ch_saf_mod)
 
-    // Bundle pruned neutral site files
-    ch_pruned_neutral_bundle = PREPARE_SITE_SETS.out.snps_pruned_neutral_pos
-        .combine(PREPARE_SITE_SETS.out.snps_pruned_neutral_bin)
-        .combine(PREPARE_SITE_SETS.out.snps_pruned_neutral_idx)
+    // Join historical-modern SAF pairs to region-specific
+    // shared callable sites. Neutrality and LD filters remain pending.
+    ch_fst_inputs = ch_fst_pairs.join(
+        INTERSECT_TEMPORAL_SITES.out.shared,
+        by: [0],
+        failOnMismatch: true
+    )
 
-    // Execute FST calculation
-    ANGSD_FST(ch_fst_pairs, ch_pruned_neutral_bundle.first(), file("${projectDir}/scripts/plot_windowed_fst.R"))
+    ANGSD_FST(
+        ch_fst_inputs,
+        file("${projectDir}/scripts/plot_windowed_fst.R")
+    )
 }

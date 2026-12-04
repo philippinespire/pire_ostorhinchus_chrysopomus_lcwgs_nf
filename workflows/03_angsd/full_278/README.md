@@ -190,3 +190,26 @@ downstream diversity and FST site handling still requires
 revision. This is not a completed biological validation.
 
 No filtering thresholds were changed.
+
+## Region-specific temporal FST inputs
+
+The FST process now receives each historical-modern SAF
+pair and its corresponding indexed temporal shared-site
+set through a join on geographic region.
+
+With the current samplesheet, matched comparisons are
+Catbalogan (ACat/CCat) and Tumindao (ATum/CTum).
+
+Canmahala Bay and Port Busin have no matching temporal
+sample and are not assigned artificial temporal pairs.
+
+The current FST sites are callable in both periods,
+but have not yet undergone final neutrality and LD
+filtering. Biological interpretation requires further
+filter validation.
+
+The existing six-population intersection remains in
+the genome-wide SNP discovery branch. Diversity and
+PCAngsd filtering still need review.
+
+No ANGSD analyses were executed by this development change.

@@ -5,8 +5,7 @@ process ANGSD_FST {
     publishDir "${params.outdir}/large_data/fst",      mode: 'copy', pattern: "*.{fst.gz,fst.idx,2dsfs,windowed_fst.txt}"
 
     input:
-    tuple val(region), path(hist_saf), path(hist_idx), path(hist_pos), path(mod_saf), path(mod_idx), path(mod_pos)
-    tuple path(sites_pos), path(sites_bin), path(sites_idx)
+    tuple val(region), path(hist_saf), path(hist_idx), path(hist_pos), path(mod_saf), path(mod_idx), path(mod_pos), path(sites_pos), path(sites_bin), path(sites_idx)
     path plot_script
 
     output:
@@ -19,7 +18,7 @@ process ANGSD_FST {
 
     script:
     """
-    # 1. Estimate 2D-SFS using only LD-pruned neutral sites
+    # 1. Development FST: shared callable sites; neutrality and LD filtering pending
     realSFS ${hist_idx} ${mod_idx} \
         -sites ${sites_pos} \
         -P ${task.cpus} > ${region}_hist_vs_mod.2dsfs

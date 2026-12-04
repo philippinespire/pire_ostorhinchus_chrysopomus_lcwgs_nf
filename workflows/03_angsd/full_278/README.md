@@ -96,3 +96,22 @@ Parameters match the successful initial runs, including
 This produces pooled MAF technical outputs, not finalized
 population-specific diversity, FST, structure, or selection
 results. Site-mask filtering still applies.
+
+## Nextflow genomic-batch integration
+
+The species-specific Nextflow workflow now uses the
+209 validated genomic batch-region files.
+
+Population QC uses ANGSD `-rf`, with one task per
+population/era and genomic batch (6 x 209 = 1,254 tasks).
+
+The genome-wide genotype-likelihood process also uses
+ANGSD `-rf`, with 209 expected tasks.
+
+All 278 individuals and all 235,263 reference sequences
+remain included.
+
+Development only: the six-population site intersection,
+threshold propagation, output merging, and downstream
+Nextflow channel compatibility require validation before
+full biological execution.

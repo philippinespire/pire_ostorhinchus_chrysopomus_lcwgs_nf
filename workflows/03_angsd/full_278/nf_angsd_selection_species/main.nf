@@ -47,11 +47,18 @@ workflow {
         .map { sample, pop, era, region, bam -> bam }
         .collect()
 
-    contigs = Channel
-        .fromPath(params.contigs, checkIfExists: true)
-        .splitText()
-        .map { it.trim() }
-        .filter { it }
+    // Full-reference genomic batches.
+    // Each sequence and reference base is represented exactly once.
+    if (!params.region_batches) {
+        error "Missing required parameter: region_batches"
+    }
+
+    region_batches = Channel
+        .fromPath("${params.region_batches}/batch_*.regions",
+                  checkIfExists: true)
+        .map { batch_file ->
+            tuple(batch_file.baseName, batch_file)
+        }
 
     // Group samples by region (index 3) and era (index 2)
     pop_bams = samples
@@ -78,9 +85,9 @@ workflow {
 
     // 3. Run per-population QC to identify loci passing minind_frac and maxdepth_mult in historical and modern subsets
     // Combine the calculated thresholds with the existing contigs channel
-    ch_qc_inputs = CALC_POP_THRESHOLDS.out.thresholds.combine(contigs)
+    ch_qc_inputs = CALC_POP_THRESHOLDS.out.thresholds.combine(region_batches)
 
-    // parallelized by contig and population/era
+    // parallelized by genomic batch and population/era
     QC_POP_SITES_CONTIG(
         ch_qc_inputs,
         ch_ref,
@@ -110,7 +117,7 @@ workflow {
 
     // 7. Run ANGSD_GL_ALL to identify SNPs (uses SNP_pval 1e-6)
     // only consider the sites that pass the depth and minind QC filters in both historical and modern populations (i.e. the intersected site set)
-    genotypes = ANGSD_GL_ALL(contigs, bamlist.first(), ch_intersect_bundle.first(), ch_ref)
+    genotypes = ANGSD_GL_ALL(region_batches, bamlist.first(), ch_intersect_bundle.first(), ch_ref)
 
     mafs = genotypes.mafs.map { contig, file -> file }.collect()
     beagle = genotypes.beagle.map { contig, file -> file }.collect()

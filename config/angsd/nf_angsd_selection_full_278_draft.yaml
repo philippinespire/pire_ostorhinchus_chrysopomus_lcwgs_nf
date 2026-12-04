@@ -15,3 +15,4 @@ reference: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/da
 bed_file: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_GCA_049176735.1/results/data/reference/GCA_049176735.1.repma.angsd.txt"
 outdir: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/results/angsd/nf_angsd_selection_full_278"
 species: "Och"
+region_batches: "/archive/carpenterlab/pire/pire_ostorhinchus_chrysopomus_lcwgs_nf/work/angsd/nf_angsd_selection_pilot/r_plotting_setup/full_278_region_batches_v1"

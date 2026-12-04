@@ -1,15 +1,15 @@
 process ANGSD_GL_ALL {
-    tag "$contigs"
+    tag "$batch_id"
 
     input:
-    val contigs
+    tuple val(batch_id), path(batch_regions)
     path bamlist
     tuple path(sites_pos), path(sites_bin), path(sites_idx) // Accepts bundled files
     tuple path(ref), path(ref_fai)
 
     output:
-    tuple val(contigs), path("${params.species}.${contigs}.mafs.gz"), emit: mafs
-    tuple val(contigs), path("${params.species}.${contigs}.beagle.gz"), emit: beagle
+    tuple val(batch_id), path("${params.species}.${batch_id}.mafs.gz"), emit: mafs
+    tuple val(batch_id), path("${params.species}.${batch_id}.beagle.gz"), emit: beagle
 
     script:
     """
@@ -48,8 +48,8 @@ process ANGSD_GL_ALL {
         -P ${task.cpus ?: 8} \
         -ref ${ref} \
         -sites ${sites_pos} \
-        -r ${contigs} \
-        -out ${params.species}.${contigs}
+        -rf ${batch_regions} \
+        -out ${params.species}.${batch_id}
     """
 }
 

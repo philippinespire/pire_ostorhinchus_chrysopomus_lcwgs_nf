@@ -29,37 +29,37 @@ process CALC_POP_THRESHOLDS {
     """
 }
 
-// Step 2: Parallel ANGSD pass per contig
+// Step 2: Parallel ANGSD pass per genomic batch
 process QC_POP_SITES_CONTIG {
-    tag "${pop}_${era}:${contig}"
+    tag "${pop}_${era}:${batch_id}"
 
     input:
-    tuple val(pop), val(era), path(bamlist), val(min_ind), val(max_depth), val(contig)
+    tuple val(pop), val(era), path(bamlist), val(min_ind), val(max_depth), val(batch_id), path(batch_regions)
     tuple path(ref), path(ref_fai)
     tuple path(sites_pos), path(sites_bin), path(sites_idx) // Accepts bundled files
 
     output:
-    tuple val(pop), val(era), path("${pop}_${era}_${contig}.pos"), emit: contig_pos
+    tuple val(pop), val(era), path("${pop}_${era}_${batch_id}.pos"), emit: contig_pos
 
     script:
     """
     angsd -bam ${bamlist} \
         -ref "$ref" \
-        -r "$contig" \
+        -rf ${batch_regions} \
         -GL 1 -doMajorMinor 4 -doMaf 1 \
         -doCounts 1 \
         -minMapQ 25 -minQ 30 \
         -minInd ${min_ind} \
         -setMaxDepth ${max_depth} \
         -sites ${sites_pos} \
-        -out ${pop}_${era}_${contig}_qc \
+        -out ${pop}_${era}_${batch_id}_qc \
         -P ${task.cpus}
 
-    zcat ${pop}_${era}_${contig}_qc.mafs.gz | awk 'NR>1 {print \$1"\t"\$2}' > ${pop}_${era}_${contig}.pos
+    zcat ${pop}_${era}_${batch_id}_qc.mafs.gz | awk 'NR>1 {print \$1"\t"\$2}' > ${pop}_${era}_${batch_id}.pos
     """
 }
 
-// Step 3: Combine contig files back into single per-population position file
+// Step 3: Combine batch files into one per-population position file
 process GATHER_POP_SITES {
     tag "${pop}_${era}"
 

@@ -445,3 +445,17 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Status:** Submission prepared; individual task outcomes require monitoring.
 - **Affected files:** `workflows/03_angsd/full_278/run_full278_maf_array.sbatch`, `workflows/03_angsd/full_278/README.md`, and `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-04 — Integrate genomic batches into Nextflow
+
+- **Output metadata correction:** Updated both `ANGSD_GL_ALL` outputs to emit `batch_id` rather than the obsolete `contigs` identifier. Runtime validation remains pending.
+
+- **Decision:** Adapt the isolated nf-angsd-selection workflow to use 209 validated genomic batches through ANGSD `-rf`.
+- **Implementation:** Replace per-contig inputs with batch ID and region-file inputs for population QC and genome-wide genotype likelihoods.
+- **Scope:** Retain all 278 individuals, all 235,263 reference sequences, and the full-reference batching manifest.
+- **Expected scheduling:** 1,254 population-QC tasks and 209 genome-wide genotype-likelihood tasks.
+- **Outstanding:** Validate Nextflow channel interfaces, population threshold propagation, batch output merging, and site-filtering/intersection strategy.
+- **Status:** Development only; not approved for full Nextflow execution.
+- **Preservation:** Pinned upstream, successful Retry 3 pilot, and validated pooled MAF results remain unchanged.
+- **Affected files:** Species-specific main.nf, modules/angsd_gl_pop.nf, modules/angsd_gl.nf, full-analysis draft YAML, README, and docs/decisions.md.
+- **Analyst:** TB.

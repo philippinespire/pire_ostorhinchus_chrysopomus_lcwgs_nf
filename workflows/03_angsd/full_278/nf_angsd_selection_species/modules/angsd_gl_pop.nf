@@ -26,6 +26,21 @@ process CALC_POP_THRESHOLDS {
 
     mean_combined_depth=\$(awk -v tb="\$total_bases" -v tbp="\$target_bp" 'BEGIN{print tb / tbp}')
     max_depth=\$(awk -v md="\$mean_combined_depth" -v m="${params.max_depth_mult}" 'BEGIN{print int(md * m + 0.999)}')
+
+    # Validate calculated thresholds before passing them downstream.
+    if [ "\$min_ind" -lt 1 ] || [ "\$min_ind" -gt "\$n_ind" ]; then
+        echo "ERROR: Invalid min_ind threshold: \$min_ind" >&2
+        exit 1
+    fi
+
+    if [ "\$max_depth" -lt 1 ]; then
+        echo "ERROR: Invalid max_depth threshold: \$max_depth" >&2
+        exit 1
+    fi
+
+    # Required for Nextflow env(min_ind) and env(max_depth).
+    export min_ind max_depth
+
     """
 }
 
@@ -67,7 +82,7 @@ process GATHER_POP_SITES {
     tuple val(pop), val(era), path(pos_files)
 
     output:
-    path "${pop}_${era}.passing.pos", emit: passing_pos
+    tuple val(pop), val(era), path("${pop}_${era}.passing.pos"), emit: passing_pos
 
     script:
     """

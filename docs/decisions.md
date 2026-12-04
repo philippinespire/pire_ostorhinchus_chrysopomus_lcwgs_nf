@@ -471,3 +471,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Status:** Development only.
 - **Affected files:** Species-specific main.nf, modules/collect_bam.nf, nextflow.config, workflow README, and docs/decisions.md.
 - **Analyst:** TB.
+
+### 2026-12-04 — Preserve population site provenance and threshold exports
+
+- **Decision:** Preserve region and era metadata in the output of `GATHER_POP_SITES`.
+- **Threshold handling:** Explicitly export `min_ind` and `max_depth` from `CALC_POP_THRESHOLDS`, with basic range validation.
+- **Compatibility:** Adapt the existing site-intersection consumer to receive the keyed site channel without changing its temporary six-way behavior.
+- **Scientific limitation:** The six-population intersection and default `min_ind_frac=0.70` remain development settings, not approved final filters.
+- **Next development:** Implement independently callable population sites and matched temporal-pair site sets, then validate execution.
+- **Status:** Development only; no ANGSD processes executed.
+- **Preservation:** Original upstream, Retry 3, and all 209 completed genome-wide technical ANGSD outputs remain unchanged.
+- **Affected files:** Species-specific `main.nf`, `modules/angsd_gl_pop.nf`, workflow README, and `docs/decisions.md`.
+- **Analyst:** TB.

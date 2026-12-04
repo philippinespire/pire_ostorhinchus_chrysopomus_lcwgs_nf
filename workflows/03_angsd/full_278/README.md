@@ -134,3 +134,21 @@ actual `QC_POP_SITES_CONTIG` process name.
 These corrections require runtime validation. The
 six-population site intersection and population-specific
 filtering strategy remain unresolved.
+
+## Population QC site provenance
+
+`GATHER_POP_SITES` now emits the region identifier,
+sampling era, and corresponding passing-site file together.
+
+This preserves the metadata needed to construct independent
+population site sets and matched temporal comparisons.
+
+`CALC_POP_THRESHOLDS` explicitly exports the calculated
+minimum-individual and maximum-depth thresholds.
+
+The current six-population site intersection is temporarily
+preserved for workflow compatibility. It is not approved
+for the final biological analyses.
+
+The existing 70% minimum-individual threshold remains
+unchanged and requires scientific review before production.

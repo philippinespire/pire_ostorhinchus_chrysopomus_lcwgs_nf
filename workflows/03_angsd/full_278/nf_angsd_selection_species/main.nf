@@ -101,7 +101,11 @@ workflow {
     GATHER_POP_SITES(ch_grouped_pos)
 
     // 5. Intersect site lists across historical and modern populations
-    ch_all_passing_pos = GATHER_POP_SITES.out.passing_pos.collect()
+    // Keep region/era metadata on the upstream site channel.
+    // The legacy six-way intersection is temporarily preserved.
+    ch_all_passing_pos = GATHER_POP_SITES.out.passing_pos
+        .map { region, era, pos -> pos }
+        .collect()
     INTERSECT_POP_SITES(ch_all_passing_pos)
     ch_intersect_bundle = INTERSECT_POP_SITES.out.pos
         .combine(INTERSECT_POP_SITES.out.bin)

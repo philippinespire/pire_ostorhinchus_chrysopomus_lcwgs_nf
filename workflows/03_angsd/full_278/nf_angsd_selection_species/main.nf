@@ -26,7 +26,7 @@ include { ANGSD_GL_ALL; ANGSD_COLLECT_OUTPUT; ANGSD_EXTRACT_SITES; INDEX_BED_SIT
 include { COLLECT_BAM_ALL; COLLECT_BAM_POP                                          } from './modules/collect_bam.nf'
 include { PCANGSD; PLOT_PCANGSD; PLOT_ADMIXTURE                                     } from './modules/pcangsd.nf'
 include { CALC_POP_THRESHOLDS; QC_POP_SITES_CONTIG; GATHER_POP_SITES                } from './modules/angsd_gl_pop.nf'
-include { INTERSECT_POP_SITES; INTERSECT_TEMPORAL_SITES; ANGSD_GL_POP                                         } from './modules/angsd_gl_pop.nf'
+include { INTERSECT_POP_SITES; INTERSECT_TEMPORAL_SITES; INDEX_POP_SITES; ANGSD_GL_POP                                         } from './modules/angsd_gl_pop.nf'
 include { ANGSD_DIVERSITY; PLOT_PI_DIVERSITY                                        } from './modules/angsd_diversity.nf'
 include { LD_PRUNE_CONTIG; MERGE_PRUNED_SITES; SUBSET_BEAGLE                        } from './modules/ld_prune.nf'
 include { PREPARE_SITE_SETS                                                         } from './modules/filter_sites.nf'
@@ -101,6 +101,9 @@ workflow {
 
     GATHER_POP_SITES(ch_grouped_pos)
 
+    // Independently indexed callable sites for all six populations.
+    INDEX_POP_SITES(GATHER_POP_SITES.out.passing_pos)
+
     // Matched temporal pairs only. Unmatched locations are excluded.
     ch_hist_site_lists = GATHER_POP_SITES.out.passing_pos
         .filter { region, era, pos -> era == 'historic' }
@@ -125,13 +128,15 @@ workflow {
         .combine(INTERSECT_POP_SITES.out.bin)
         .combine(INTERSECT_POP_SITES.out.idx)
 
-    // 6. Generate SAF and MAF files for historical and modern populations
-    // using ONLY the shared intersected site set
-    ANGSD_GL_POP(
-        bamlist_pop,
-        ch_ref,
-        ch_intersect_bundle.first()
+    // 6. Population SAF/MAF analyses use their own callable sites.
+    // Require exactly matching region and era keys.
+    ch_pop_gl_inputs = bamlist_pop.join(
+        INDEX_POP_SITES.out.indexed,
+        by: [0, 1],
+        failOnMismatch: true
     )
+
+    ANGSD_GL_POP(ch_pop_gl_inputs, ch_ref)
 
     // 7. Run ANGSD_GL_ALL to identify SNPs (uses SNP_pval 1e-6)
     // only consider the sites that pass the depth and minind QC filters in both historical and modern populations (i.e. the intersected site set)

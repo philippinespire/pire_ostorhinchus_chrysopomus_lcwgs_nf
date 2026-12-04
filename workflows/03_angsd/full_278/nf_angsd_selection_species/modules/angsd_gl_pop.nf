@@ -97,6 +97,40 @@ process GATHER_POP_SITES {
     """
 }
 
+
+// Index population-specific callable positions.
+// Preserve both region and era for keyed downstream joins.
+process INDEX_POP_SITES {
+    tag "${pop}_${era}"
+
+    input:
+    tuple val(pop), val(era), path(passing_pos)
+
+    output:
+    tuple val(pop), val(era),
+          path("${pop}_${era}.callable.pos"),
+          path("${pop}_${era}.callable.pos.bin"),
+          path("${pop}_${era}.callable.pos.idx"),
+          emit: indexed
+
+    script:
+    """
+    set -euo pipefail
+
+    if [ ! -s "${passing_pos}" ]; then
+        echo "ERROR: Empty population site list: ${pop}_${era}" >&2
+        exit 1
+    fi
+
+    cp -- "${passing_pos}" "${pop}_${era}.callable.pos"
+
+    angsd sites index "${pop}_${era}.callable.pos"
+
+    test -s "${pop}_${era}.callable.pos.bin"
+    test -s "${pop}_${era}.callable.pos.idx"
+    """
+}
+
 // Intersect passing sites across both historical and modern population/era subsets (Venn Diagram Overlap)
 process INTERSECT_POP_SITES {
     tag "Loci Intersection Across Populations"
@@ -158,7 +192,7 @@ process INTERSECT_TEMPORAL_SITES {
     """
 }
 
-// Final Population Execution using the shared intersected site index
+// Final Population Execution using population-specific indexed sites
 // run ANGSD on each population and era combination
 process ANGSD_GL_POP {
     tag { "${pop}_${era}" }
@@ -166,9 +200,8 @@ process ANGSD_GL_POP {
     publishDir "${params.outdir}/large_data/mafs", mode: 'copy', pattern: "*.mafs.gz"
 
     input:
-    tuple val(pop), val(era), path(bamlist)
+    tuple val(pop), val(era), path(bamlist), path(pop_sites), path(pop_sites_bin), path(pop_sites_idx)
     tuple path(ref), path(ref_fai)
-    tuple path(intersect_snps), path(intersect_bin), path(intersect_idx)
 
     output:
     tuple val(pop), val(era), path("${pop}_${era}.saf.gz"), path("${pop}_${era}.saf.idx"), path("${pop}_${era}.saf.pos.gz"), emit: saf_files
@@ -187,7 +220,7 @@ process ANGSD_GL_POP {
         -P ${task.cpus} \
         -ref "$ref" \
         -anc "$ref" \
-        -sites ${intersect_snps} \
+        -sites ${pop_sites} \
         -out ${pop}_${era} \
         -noTrans 1
     """

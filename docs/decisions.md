@@ -495,3 +495,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Species-specific `main.nf`, `modules/angsd_gl_pop.nf`, workflow README, and `docs/decisions.md`.
 - **Preservation:** Pinned upstream, Retry 3, and the 209 completed technical ANGSD batches are unchanged.
 - **Analyst:** TB.
+
+### 2026-12-04 — Route population-specific sites to ANGSD GL analyses
+
+- **Decision:** Generate indexed callable-site files independently for each region-era population.
+- **Input pairing:** Join population BAM lists and site indexes using both region and era, with unmatched keys treated as errors.
+- **Execution:** Route `ANGSD_GL_POP` to its own population-specific callable sites rather than the six-way intersection.
+- **Preservation:** Keep all six populations, including unmatched Canmahala Bay and Port Busin.
+- **Scientific limitations:** Genome-wide SNP discovery, diversity, and FST downstream filtering remain to be revised. Existing minimum-individual and depth thresholds remain unapproved development settings.
+- **Status:** Nextflow development and preview only; no biological analysis executed.
+- **Affected files:** Species-specific `main.nf`, `modules/angsd_gl_pop.nf`, workflow README, and `docs/decisions.md`.
+- **Preservation:** Pinned upstream, Retry 3, and all 209 completed technical ANGSD batches remain unchanged.
+- **Analyst:** TB.

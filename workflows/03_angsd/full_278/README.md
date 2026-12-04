@@ -173,3 +173,20 @@ to the legacy downstream consumers. Those connections
 still require revision before production analysis.
 
 No biological filtering thresholds were changed.
+
+## Population-specific SAF and MAF inputs
+
+Each of the six region-era groups now has an independently
+indexed population passing-site list.
+
+`INDEX_POP_SITES` preserves region and era identifiers.
+
+`ANGSD_GL_POP` receives a BAM list and the corresponding
+site index through a two-key Nextflow join on region and era.
+
+The original six-population intersection remains connected
+to the genome-wide SNP discovery branch, and existing
+downstream diversity and FST site handling still requires
+revision. This is not a completed biological validation.
+
+No filtering thresholds were changed.

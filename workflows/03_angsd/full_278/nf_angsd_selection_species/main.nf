@@ -26,7 +26,7 @@ include { ANGSD_GL_ALL; ANGSD_COLLECT_OUTPUT; ANGSD_EXTRACT_SITES; INDEX_BED_SIT
 include { COLLECT_BAM_ALL; COLLECT_BAM_POP                                          } from './modules/collect_bam.nf'
 include { PCANGSD; PLOT_PCANGSD; PLOT_ADMIXTURE                                     } from './modules/pcangsd.nf'
 include { CALC_POP_THRESHOLDS; QC_POP_SITES_CONTIG; GATHER_POP_SITES                } from './modules/angsd_gl_pop.nf'
-include { INTERSECT_POP_SITES; ANGSD_GL_POP                                         } from './modules/angsd_gl_pop.nf'
+include { INTERSECT_POP_SITES; INTERSECT_TEMPORAL_SITES; ANGSD_GL_POP                                         } from './modules/angsd_gl_pop.nf'
 include { ANGSD_DIVERSITY; PLOT_PI_DIVERSITY                                        } from './modules/angsd_diversity.nf'
 include { LD_PRUNE_CONTIG; MERGE_PRUNED_SITES; SUBSET_BEAGLE                        } from './modules/ld_prune.nf'
 include { PREPARE_SITE_SETS                                                         } from './modules/filter_sites.nf'
@@ -98,7 +98,21 @@ workflow {
     ch_grouped_pos = QC_POP_SITES_CONTIG.out.contig_pos
         .groupTuple(by: [0, 1])
 
+
     GATHER_POP_SITES(ch_grouped_pos)
+
+    // Matched temporal pairs only. Unmatched locations are excluded.
+    ch_hist_site_lists = GATHER_POP_SITES.out.passing_pos
+        .filter { region, era, pos -> era == 'historic' }
+        .map { region, era, pos -> tuple(region, pos) }
+
+    ch_mod_site_lists = GATHER_POP_SITES.out.passing_pos
+        .filter { region, era, pos -> era == 'modern' }
+        .map { region, era, pos -> tuple(region, pos) }
+
+    ch_temporal_site_pairs = ch_hist_site_lists.join(ch_mod_site_lists)
+
+    INTERSECT_TEMPORAL_SITES(ch_temporal_site_pairs)
 
     // 5. Intersect site lists across historical and modern populations
     // Keep region/era metadata on the upstream site channel.

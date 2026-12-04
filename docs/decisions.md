@@ -483,3 +483,15 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Preservation:** Original upstream, Retry 3, and all 209 completed genome-wide technical ANGSD outputs remain unchanged.
 - **Affected files:** Species-specific `main.nf`, `modules/angsd_gl_pop.nf`, workflow README, and `docs/decisions.md`.
 - **Analyst:** TB.
+
+### 2026-12-04 — Add matched temporal site intersections
+
+- **Decision:** Add a separate Nextflow process to identify sites passing QC in both eras within the same geographic region.
+- **Pairing:** Match historical and contemporary sites by region; do not create temporal pairs for locations represented in only one era.
+- **Sorting:** Replace merge-only sorting of per-batch population positions with full numeric sorting and deduplication.
+- **Validation:** Require nonempty shared temporal site sets and create ANGSD site indexes.
+- **Limitation:** Existing downstream consumers still use the legacy six-population intersection; that behavior remains inappropriate for final analyses and must be revised.
+- **Thresholds:** Existing development thresholds are unchanged and not biologically approved.
+- **Affected files:** Species-specific `main.nf`, `modules/angsd_gl_pop.nf`, workflow README, and `docs/decisions.md`.
+- **Preservation:** Pinned upstream, Retry 3, and the 209 completed technical ANGSD batches are unchanged.
+- **Analyst:** TB.

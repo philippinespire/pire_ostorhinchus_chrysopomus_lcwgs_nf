@@ -152,3 +152,24 @@ for the final biological analyses.
 
 The existing 70% minimum-individual threshold remains
 unchanged and requires scientific review before production.
+
+## Matched temporal callable sites
+
+`INTERSECT_TEMPORAL_SITES` generates separate indexed
+historical-modern shared-site sets for regions with
+samples from both periods.
+
+The site lists are explicitly sorted and deduplicated.
+This avoids assuming that genomic batch output is already
+in the ordering required by `sort -m`.
+
+With the current samplesheet, temporal pairs are expected
+only for Catbalogan and Tumindao. Canmahala Bay and
+Port Busin are retained in population-level analyses
+but are not direct within-region temporal pairs.
+
+The existing six-population intersection remains connected
+to the legacy downstream consumers. Those connections
+still require revision before production analysis.
+
+No biological filtering thresholds were changed.

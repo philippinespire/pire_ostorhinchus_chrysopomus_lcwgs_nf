@@ -89,8 +89,8 @@ process GATHER_POP_SITES {
     # 1. Force C locale for fast byte-level sorting (5-10x speedup)
     export LC_ALL=C
 
-    # 2. Linear K-way merge across pre-sorted contig streams
-    sort -m -k1,1 -k2,2n \
+    # 2. Full numeric sort; batch output order is not assumed
+    sort -k1,1 -k2,2n -u \
         -S ${task.memory ? "${task.memory.toGiga()}G" : "2G"} \
         --parallel=${task.cpus ?: 1} \
         ${pos_files} > ${pop}_${era}.passing.pos
@@ -118,6 +118,43 @@ process INTERSECT_POP_SITES {
     sort -m -k1,1 -k2,2n ${pos_files} | uniq -c | awk -v n="\$num_files" '\$1 == n {print \$2"\t"\$3}' > pop_intersect.pos
 
     angsd sites index pop_intersect.pos
+    """
+}
+
+
+// Shared callable positions for a matched historical-modern region.
+// This does not require unrelated populations to pass at the same site.
+process INTERSECT_TEMPORAL_SITES {
+    tag "Temporal sites: ${region}"
+
+    input:
+    tuple val(region), path(hist_pos), path(mod_pos)
+
+    output:
+    tuple val(region),
+          path("${region}.temporal_shared.pos"),
+          path("${region}.temporal_shared.pos.bin"),
+          path("${region}.temporal_shared.pos.idx"),
+          emit: shared
+
+    script:
+    """
+    set -euo pipefail
+    export LC_ALL=C
+
+    sort -k1,1 -k2,2n -u ${hist_pos} > historical.sorted.pos
+    sort -k1,1 -k2,2n -u ${mod_pos} > modern.sorted.pos
+
+    sort -m -k1,1 -k2,2n \
+        historical.sorted.pos modern.sorted.pos \
+        | uniq -d > ${region}.temporal_shared.pos
+
+    if [ ! -s ${region}.temporal_shared.pos ]; then
+        echo "ERROR: No shared callable sites for ${region}" >&2
+        exit 1
+    fi
+
+    angsd sites index ${region}.temporal_shared.pos
     """
 }
 

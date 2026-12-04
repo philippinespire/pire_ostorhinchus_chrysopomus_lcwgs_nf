@@ -213,3 +213,32 @@ the genome-wide SNP discovery branch. Diversity and
 PCAngsd filtering still need review.
 
 No ANGSD analyses were executed by this development change.
+
+## Population-specific diversity and SFS
+
+`ANGSD_DIVERSITY` now receives each population's SAF files
+and corresponding independently indexed callable sites.
+
+The join uses region and sampling era as matching keys,
+with unmatched population inputs treated as errors.
+
+All six population-era groups remain included.
+
+The existing folded-SFS, saf2theta, and thetaStat commands
+are preserved. Their runtime behavior still requires
+validation on a controlled subset.
+
+These callable sites have not yet received final
+neutrality filtering.
+
+Independent population site sets are useful for
+population-level summaries but can introduce unequal
+callability into temporal comparisons. Direct comparisons
+of historical and contemporary diversity therefore
+require additional site harmonization and assessment.
+
+The current diversity plotting process remains connected
+for workflow compatibility; its outputs are provisional
+until a defensible temporal comparison design is validated.
+
+No biological thresholds have been changed.

@@ -185,11 +185,15 @@ workflow {
     PLOT_PCANGSD(pcangsd_results.pcangsd_cov, file(params.samplesheet))
     PLOT_ADMIXTURE(pcangsd_results.q_matrix, file(params.samplesheet))
 
-    // 12. Diversity Calculations (Runs on all callable neutral loci)
-    ch_diversity_bundle = PREPARE_SITE_SETS.out.callable_neutral_pos
-        .combine(PREPARE_SITE_SETS.out.callable_neutral_bin)
-        .combine(PREPARE_SITE_SETS.out.callable_neutral_idx)
-    ANGSD_DIVERSITY(ANGSD_GL_POP.out.saf_files, ch_diversity_bundle.first())
+    // 12. Population-specific diversity and SFS.
+    // These are callable sites; final neutrality filtering is pending.
+    ch_diversity_inputs = ANGSD_GL_POP.out.saf_files.join(
+        INDEX_POP_SITES.out.indexed,
+        by: [0, 1],
+        failOnMismatch: true
+    )
+
+    ANGSD_DIVERSITY(ch_diversity_inputs)
 
     // Split diversity outputs into historic and modern channels
     ch_pest_hist = ANGSD_DIVERSITY.out.pestPG

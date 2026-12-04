@@ -519,3 +519,16 @@ Use this file to record decisions that affect reproducibility or biological inte
 - **Affected files:** Species-specific `main.nf`, `modules/angsd_fst.nf`, workflow README, and `docs/decisions.md`.
 - **Preservation:** Original pinned upstream, Retry 3, and the 209 completed ANGSD technical batches remain unchanged.
 - **Analyst:** TB.
+
+### 2026-12-04 — Route diversity through population-specific callable sites
+
+- **Decision:** Join each population's SAF outputs to its own indexed callable-site set for SFS and diversity calculations.
+- **Matching:** Use region and era keys with strict mismatch detection.
+- **Scope:** Include all six population-era groups; preserve the existing realSFS, saf2theta, and thetaStat methods.
+- **Scientific limitation:** Population callable sites are not yet finalized neutral sites, and differences in callability can bias direct temporal diversity comparisons.
+- **Plotting:** Existing historical-modern diversity plots remain provisional until matched-site and comparability checks are completed.
+- **Thresholds:** Current development filtering settings remain unchanged and are not approved for final inference.
+- **Status:** Development and Nextflow preview only; no population analyses executed.
+- **Affected files:** Species-specific `main.nf`, `modules/angsd_diversity.nf`, workflow README, and `docs/decisions.md`.
+- **Preservation:** Pinned upstream, Retry 3, and all 209 completed technical ANGSD batches remain unchanged.
+- **Analyst:** TB.

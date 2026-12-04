@@ -4,8 +4,7 @@ process ANGSD_DIVERSITY {
     publishDir "${params.outdir}/large_data/thetas", mode: 'copy', pattern: "*.thetas*"
 
     input:
-    tuple val(region), val(era), path(saf), path(saf_idx), path(saf_pos)
-    path neutral_sites  // [pos, bin, idx] bundle from PREPARE_DIVERSITY_SITES
+    tuple val(region), val(era), path(saf), path(saf_idx), path(saf_pos), path(callable_sites), path(callable_bin), path(callable_idx)
 
     output:
     tuple val(region), val(era), path("${region}_${era}.sfs"), emit: sfs
@@ -15,11 +14,11 @@ process ANGSD_DIVERSITY {
 
     script:
     """
-    # 1. Generate Unpruned SFS using neutral callable sites (includes monomorphic loci)
-    realSFS ${saf_idx} -sites ${neutral_sites[0]} -P ${task.cpus ?: 32} -fold 1 > ${region}_${era}.sfs
+    # 1. Folded SFS using population-specific callable sites; neutral filtering pending
+    realSFS ${saf_idx} -sites ${callable_sites} -P ${task.cpus ?: 32} -fold 1 > ${region}_${era}.sfs
 
-    # 2. Calculate Pi and Theta using the Neutral SFS
-    realSFS saf2theta ${saf_idx} -sites ${neutral_sites[0]} -sfs ${region}_${era}.sfs -fold 1 -P ${task.cpus ?: 32} -outname ${region}_${era}
+    # 2. Calculate diversity statistics using the population-specific folded SFS
+    realSFS saf2theta ${saf_idx} -sites ${callable_sites} -sfs ${region}_${era}.sfs -fold 1 -P ${task.cpus ?: 32} -outname ${region}_${era}
     thetaStat do_stat ${region}_${era}.thetas.idx -outnames ${region}_${era}
     """
 }
